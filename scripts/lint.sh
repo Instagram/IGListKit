@@ -14,10 +14,10 @@ fi
 cd "$(cd -P -- "$(dirname -- "$0")" && pwd -P)"
 
 VERSION="0.50.3"
-FOUND=$(swiftlint version)
-
-if which swiftlint >/dev/null; then
+if command -v swiftlint >/dev/null; then
+    FOUND=$(swiftlint version)
     swiftlint lint --config ../.swiftlint.yml
+    lint_status=$?
 else
     echo "
     Warning: SwiftLint not installed!
@@ -25,10 +25,10 @@ else
     Download from https://github.com/realm/SwiftLint,
     or brew install swiftlint.
     "
-    exit
+    exit 0
 fi
 
-if [ $(swiftlint version) != $VERSION ]; then
+if [ "$FOUND" != "$VERSION" ]; then
     echo "
     Warning: incorrect SwiftLint installed!
     Expected: $VERSION
@@ -38,4 +38,4 @@ if [ $(swiftlint version) != $VERSION ]; then
     "
 fi
 
-exit
+exit "$lint_status"
