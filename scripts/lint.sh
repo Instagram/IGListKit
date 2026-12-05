@@ -15,9 +15,11 @@ cd "$(cd -P -- "$(dirname -- "$0")" && pwd -P)"
 
 VERSION="0.50.3"
 FOUND=$(swiftlint version)
+EXIT_CODE=0
 
 if which swiftlint >/dev/null; then
     swiftlint lint --config ../.swiftlint.yml
+    EXIT_CODE=$?
 else
     echo "
     Warning: SwiftLint not installed!
@@ -38,4 +40,4 @@ if [ $(swiftlint version) != $VERSION ]; then
     "
 fi
 
-exit
+exit "$EXIT_CODE"
