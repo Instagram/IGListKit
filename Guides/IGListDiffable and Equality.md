@@ -14,17 +14,9 @@ See also: [#509](https://github.com/Instagram/IGListKit/issues/509)
 
 ## `IGListDiffable` bare minimum
 
-The quickest way to get started with diffable models is use the _object itself_ as the identifier, and use the superclass's `-[NSObject isEqual:]` implementation for equality:
+Return a stable identifier that is unique to the item, such as a database key. Use the same identifier for new immutable instances representing the same item, and compare their displayed values in `-isEqualToDiffableObject:`. This lets IGListKit recognize an item whose contents have changed and update it.
 
-```objc
-- (id<NSObject>)diffIdentifier {
-  return self;
-}
-
-- (BOOL)isEqualToDiffableObject:(id<IGListDiffable>)object {
-  return [self isEqual:object];
-}
-```
+Using `self` as the identifier with `NSObject`'s default equality compares object identity. A new instance for the same item then appears as a deletion and an insertion, rather than an update. Mutating and reusing the same instance does not give IGListKit an old value to compare. See the `User` example below for a stable identifier and value equality.
 
 ## Writing better Equality methods
 
